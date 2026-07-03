@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Support & Career Portal</title>
+  <style>
+    /* --- Premium Material Design & Google Forms Theme --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f0ebf8; /* Professional Light Purple */
+      padding: 40px 15px;
+      color: #202124;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border: 1px solid #dadce0;
+    }
+
+    .header-card {
+      border-top: 10px solid #673ab7; /* Premium Accent Purple */
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .description {
+      font-size: 14px;
+      color: #5f6368;
+      line-height: 1.6;
+    }
+
+    .required-notice {
+      color: #d93025;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .required-star {
+      color: #d93025;
+    }
+
+    .text-input, select, textarea {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #dadce0;
+      padding: 10px 0;
+      font-size: 14px;
+      outline: none;
+      background: transparent;
+      transition: border-color 0.2s;
+    }
+
+    textarea {
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      padding: 12px;
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .text-input:focus, select:focus, textarea:focus {
+      border-color: #673ab7;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .radio-option input {
+      accent-color: #673ab7;
+      width: 18px;
+      height: 18px;
+    }
+
+    /* DateTime Row Utility */
+    .datetime-row {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .datetime-row input {
+      max-width: 220px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .btn-submit {
+      background-color: #673ab7;
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+      transition: background 0.2s;
+    }
+
+    .btn-submit:hover {
+      background-color: #512da8;
+    }
+
+    .btn-submit:disabled { 
+      background-color: #aaa; 
+      cursor: not-allowed;
+    }
+
+    .btn-clear {
+      background: none;
+      border: none;
+      color: #673ab7;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 10px;
+    }
+
+    .loader {
+      display: none;
+      font-size: 14px;
+      color: #673ab7;
+      margin-left: 10px;
+      font-weight: 500;
+    }
+
+    .hidden { display: none !important; }
+
+    /* --- Admin Table Dashboard Styles --- */
+    .table-container { 
+      overflow-x: auto; 
+      margin-top: 15px; 
+    }
+    
+    table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      font-size: 13px; 
+    }
+    
+    th, td { 
+      text-align: left; 
+      padding: 12px; 
+      border-bottom: 1px solid #dadce0; 
+    }
+    
+    th { 
+      background-color: #f8f9fa; 
+      color: #5f6368; 
+      font-weight: 500;
+    }
+
+    /* --- Success Pop-up Modal --- */
+    .modal-overlay {
+      display: none; 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5); 
+      justify-content: center; 
+      align-items: center; 
+      z-index: 1000;
+    }
+    
+    .modal-box {
+      background: white; 
+      padding: 32px; 
+      border-radius: 12px; 
+      max-width: 460px; 
+      width: 90%;
+      text-align: center; 
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      animation: modalFade 0.3s ease-in-out;
+    }
+
+    @keyframes modalFade {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    
+    .btn-whatsapp {
+      display: inline-flex; 
+      align-items: center; 
+      justify-content: center; 
+      gap: 8px;
+      background-color: #25d366; 
+      color: white; 
+      text-decoration: none; 
+      padding: 12px 24px;
+      border-radius: 25px; 
+      font-weight: 600; 
+      width: 100%; 
+      margin-top: 15px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #20ba5a;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- --- USER FORM VIEW --- -->
+    <form id="studentQueryForm" onsubmit="submitToGoogleSheets(event)">
+      
+      <div class="card header-card">
+        <h1>Student Guidance & Internship Desk</h1>
+        <div class="description">
+          Welcome to the official query portal. If you are facing any roadblocks in your academics, need structural study roadmaps, or require verified internship/career placements, please fill out this comprehensive assessment form.
+        </div>
+        <div class="required-notice">* Indicates required question</div>
+      </div>
+
+      <!-- Q1: Name -->
+      <div class="card form-group">
+        <label>1. Full Name <span class="required-star">*</span></label>
+        <input type="text" name="name" class="text-input" placeholder="Enter your full name" required>
+      </div>
+
+      <!-- Q2: Email -->
+      <div class="card form-group">
+        <label>2. Institutional / Personal Email Address <span class="required-star">*</span></label>
+        <input type="email" name="email" class="text-input" placeholder="Enter your email address" required>
+      </div>
+
+      <!-- Q3: Contact -->
+      <div class="card form-group">
+        <label>3. WhatsApp Contact Number (For Updates) <span class="required-star">*</span></label>
+        <input type="tel" name="contact" class="text-input" placeholder="Enter 10-digit mobile number" required>
+      </div>
+
+      <!-- Q4: Education Background -->
+      <div class="card form-group">
+        <label>4. Current Educational Qualification / Domain <span class="required-star">*</span></label>
+        <select name="education" required>
+          <option value="" disabled selected>Choose background educational domain</option>
+          <option value="Undergraduate (B.Tech/B.Sc/B.Com/BBA)">Undergraduate (B.Tech / B.Sc / B.Com / BBA)</option>
+          <option value="Postgraduate (M.Tech/M.Sc/MBA)">Postgraduate (M.Tech / M.Sc / MBA)</option>
+          <option value="Diploma / High School">Diploma / High School</option>
+          <option value="Other">Other Professional Course</option>
+        </select>
+      </div>
+
+      <!-- Q5: Core Query Focus -->
+      <div class="card form-group">
+        <label>5. Primary Nature of Assistance Required <span class="required-star">*</span></label>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="queryType" value="Internship Deployment" required> Internship Deployment & Training</label>
+          <label class="radio-option"><input type="radio" name="queryType" value="Exam Preparation"> Core Subjects / Exam Preparation Strategy</label>
+          <label class="radio-option"><input type="radio" name="queryType" value="Skill Development"> Skill Development Roadmaps</label>
+          <label class="radio-option"><input type="radio" name="queryType" value="Placement Guidance"> Placement Drive Preparation</label>
+        </div>
+      </div>
+
+      <!-- Q6: Technical Skills Known -->
+      <div class="card form-group">
+        <label>6. Mention Any Programming Languages or Core Skills You Know</label>
+        <input type="text" name="skills" class="text-input" placeholder="e.g., Java, React, HTML, Accounting, None">
+      </div>
+
+      <!-- NEW Q7: Preferred Call Back Date & Time -->
+      <div class="card form-group">
+        <label>7. Preferred Date & Time for Discussion / Consultation <span class="required-star">*</span></label>
+        <div style="font-size: 13px; color: #5f6368; margin-bottom: 8px;">Select when you are comfortably available to talk over a call or session.</div>
+        <div class="datetime-row">
+          <input type="date" name="preferredDate" class="text-input" required>
+          <input type="time" name="preferredTime" class="text-input" required>
+        </div>
+      </div>
+
+      <!-- Q8: Detailed Message -->
+      <div class="card form-group">
+        <label>8. Describe Your Problem or Query in Detail <span class="required-star">*</span></label>
+        <textarea name="message" placeholder="Please type your exact concern, challenges, or specifications here..." required></textarea>
+      </div>
+
+      <div class="actions">
+        <div>
+          <button type="submit" id="submitBtn" class="btn-submit">Submit Form</button>
+          <span id="loaderText" class="loader">Uploading data safely to Google Drive...</span>
+        </div>
+        <button type="button" class="btn-clear" onclick="document.getElementById('studentQueryForm').reset()">Clear form</button>
+      </div>
+    </form>
+
+    <!-- --- HIDDEN SECURE ADMIN PANEL VIEW --- -->
+    <div id="adminPanel" class="card hidden" style="border-top: 5px solid #009688;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
+        <h2 style="color:#009688; font-size: 20px;">Secure Admin Dashboard (Google Sheet Live Feed)</h2>
+        <button onclick="document.getElementById('adminPanel').classList.add('hidden')" style="padding:4px 10px; cursor:pointer; background:#eee; border:1px solid #ccc; border-radius:4px;">Hide Dashboard</button>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Contact</th>
+              <th>Education</th>
+              <th>Query Type</th>
+              <th>Skills</th>
+              <th>Preferred Call Slot</th>
+              <th>Message</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody">
+            <tr><td colspan="9" style="text-align:center;">Loading records from secure server...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- --- SUCCESS POP-UP MODAL --- -->
+  <div id="successModal" class="modal-overlay">
+    <div class="modal-box">
+      <h2 style="color:#4caf50;">Application Submitted!</h2>
+      <p style="margin: 12px 0 20px; color:#5f6368; font-size:14px; line-height:1.5;">
+        Your queries have been securely archived into my Google Drive registry. To coordinate scheduling, live mentorship sessions, and roadmap distribution, please join our group channel immediately.
+      </p>
+      <a href="https://chat.whatsapp.com/GKh1lzXwi1w7Xe7Nfo8S3e" target="_blank" class="btn-whatsapp">
+        <!-- SVG WhatsApp Icon -->
+        <svg style="width:20px; height:20px; fill:currentColor" viewBox="0 0 24 24">
+          <path d="M12.004 2c-5.517 0-9.993 4.476-9.993 9.993 0 1.763.459 3.479 1.332 4.992L2 22l5.131-1.346a9.927 9.927 0 0 0 4.873 1.277c5.517 0 10.001-4.476 10.001-9.993 0-5.517-4.484-9.993-10.001-9.993zm5.727 14.123c-.253.714-1.251 1.306-1.724 1.353-.473.047-.942.062-2.91-.724-2.522-1.006-4.148-3.568-4.275-3.738-.126-.169-1.026-1.363-1.026-2.599 0-1.236.645-1.844.873-2.097.228-.253.496-.316.661-.316.165 0 .331.001.474.007.149.006.349-.057.546.417.202.486.691 1.684.752 1.808.061.124.102.269.019.435-.082.166-.124.269-.248.413-.124.145-.261.324-.372.435-.124.124-.254.259-.109.507.145.248.644 1.06 1.38 1.714.949.844 1.748 1.104 2.007 1.233.259.129.409.109.56-.062.15-.171.645-.75.817-1.004.171-.254.344-.213.58-.124.236.089 1.493.704 1.751.833.259.129.43.193.493.3.063.107.063.619-.19 1.333z"/>
+        </svg>
+        Join Official WhatsApp Channel
+      </a>
+      <button onclick="document.getElementById('successModal').style.display='none'" style="background:none; border:none; margin-top:15px; color:#9aa0a6; cursor:pointer; text-decoration:underline; font-size:12px;">Close Window</button>
+    </div>
+  </div>
+
+  <script>
+    // System Endpoint Web App URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwCKXPc0TL9TDABPaOE_qTTanQY9VY_ya0hMvS1VClp4NGHZkz1LZ8hUjwBj0zfU3KXcQ/exec";
+    const ADMIN_PASSWORD = "riyasoni@123"; // Dashboard Key
+    // --- MOBILE SPECIAL SHORTCUT (Double Click on Header) ---
+// Form ke title (Heading) par jaise hi aap 2 baar lagatar tap karenge, password maangega
+document.querySelector('.header-card h1').addEventListener('dblclick', function() {
+  const pass = prompt("Enter Secure Access Password to view live Google Sheets Data:");
+  if (pass === ADMIN_PASSWORD) {
+    document.getElementById('adminPanel').classList.remove('hidden');
+    fetchAdminData();
+    document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+  } else if (pass !== null) {
+    alert("Unauthorized access denied.");
+  }
+});
+
+    // --- Form Submit Handler ---
+    function submitToGoogleSheets(event) {
+      event.preventDefault();
+      const form = document.getElementById('studentQueryForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const loaderText = document.getElementById('loaderText');
+
+      submitBtn.disabled = true;
+      loaderText.style.display = "inline-block";
+
+      // Form data parsing
+      const rawFormData = new FormData(form);
+      
+      // Date aur Time ko merge karke ek single text slot banane ke liye
+      const combinedDateTime = rawFormData.get('preferredDate') + " at " + rawFormData.get('preferredTime');
+      
+      // Submit parameter create karna structure ke anusaar
+      const finalData = new URLSearchParams();
+      finalData.append('name', rawFormData.get('name'));
+      finalData.append('email', rawFormData.get('email'));
+      finalData.append('contact', rawFormData.get('contact'));
+      finalData.append('education', rawFormData.get('education'));
+      finalData.append('queryType', rawFormData.get('queryType'));
+      finalData.append('skills', rawFormData.get('skills'));
+      finalData.append('message', rawFormData.get('message'));
+      finalData.append('preferredTime', combinedDateTime); // Passed to apps script
+
+      fetch(SCRIPT_URL, { 
+        method: 'POST', 
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: finalData.toString() 
+      })
+      .then(response => {
+        form.reset();
+        document.getElementById('successModal').style.display = 'flex';
+      })
+      .catch(error => {
+        alert('Network upload anomaly detected. Please try again.');
+      })
+      .finally(() => {
+        submitBtn.disabled = false;
+        loaderText.style.display = "none";
+      });
+    }
+
+    // --- SECRET ADMIN PANEL CONTROL (Ctrl + Shift + A) ---
+    window.addEventListener('keydown', function(e) {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        const pass = prompt("Enter Secure Access Password to view live Google Sheets Data:");
+        if (pass === ADMIN_PASSWORD) {
+          document.getElementById('adminPanel').classList.remove('hidden');
+          fetchAdminData();
+          document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+        } else if (pass !== null) {
+          alert("Unauthorized access denied.");
+        }
+      }
+    });
+
+    // --- Fetch Live Data From Google Sheet ---
+    function fetchAdminData() {
+      const tbody = document.getElementById('adminTableBody');
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#673ab7; font-weight: 500;">Fetching cloud data logs... Please wait...</td></tr>`;
+      
+      fetch(SCRIPT_URL)
+      .then(res => res.json())
+      .then(data => {
+        tbody.innerHTML = '';
+        if(data.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;">No records registered in cloud directory.</td></tr>`;
+          return;
+        }
+        
+        data.reverse().forEach(row => {
+          tbody.innerHTML += `<tr>
+            <td style="white-space:nowrap;">${new Date(row.timestamp).toLocaleString()}</td>
+            <td style="font-weight:600;">${row.name}</td>
+            <td>${row.email}</td>
+            <td>${row.contact}</td>
+            <td>${row.education}</td>
+            <td>${row.queryType}</td>
+            <td>${row.skills || 'N/A'}</td>
+            <td style="color:#673ab7; font-weight:500; white-space:nowrap;">${row.preferredTime || 'N/A'}</td>
+            <td>${row.message}</td>
+          </tr>`;
+        });
+      })
+      .catch(err => {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:red;">Failed to retrieve records. Check Apps Script fetch parameters.</td></tr>`;
+      });
+    }
+  </script>
+</body>
+</html>
